@@ -15,7 +15,7 @@ app.use(bodyParser.json());
 // Before, it was '../'. Now files are in 'public' at the root level relative to where we run node (c:\gra)
 // BUT server.js is in 'server' folder.
 // Let's assume user runs `node server/server.js` from `c:\gra`
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(__dirname));
 app.use('/server', express.static(path.join(__dirname, '/'))); // Access server/admin.html via /server/admin.html
 
 // Database Setup
@@ -132,3 +132,4 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log(`\nLOKALNIE (Ty):     http://localhost:${PORT}`);
     console.log(`=====================\n`);
 });
+
