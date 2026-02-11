@@ -1,0 +1,42 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="confettiShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0.5" dy="0.5"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(50, 50) scale(0.9)">
+    <!-- Scattered Sprinkles (Random rotation and colors) -->
+    
+    <!-- Red -->
+    <rect x="-20" y="-10" width="8" height="3" rx="1" fill="#f44336" transform="rotate(45)" filter="url(#confettiShadow)"/>
+    <rect x="10" y="20" width="8" height="3" rx="1" fill="#f44336" transform="rotate(-30)" filter="url(#confettiShadow)"/>
+    <rect x="-30" y="30" width="8" height="3" rx="1" fill="#f44336" transform="rotate(10)" filter="url(#confettiShadow)"/>
+    
+    <!-- Blue -->
+    <rect x="20" y="-20" width="8" height="3" rx="1" fill="#2196f3" transform="rotate(-60)" filter="url(#confettiShadow)"/>
+    <rect x="-10" y="10" width="8" height="3" rx="1" fill="#2196f3" transform="rotate(20)" filter="url(#confettiShadow)"/>
+    <rect x="30" y="30" width="8" height="3" rx="1" fill="#2196f3" transform="rotate(80)" filter="url(#confettiShadow)"/>
+    
+    <!-- Yellow -->
+    <rect x="0" y="-30" width="8" height="3" rx="1" fill="#ffeb3b" transform="rotate(90)" filter="url(#confettiShadow)"/>
+    <rect x="30" y="0" width="8" height="3" rx="1" fill="#ffeb3b" transform="rotate(-15)" filter="url(#confettiShadow)"/>
+    <rect x="-25" y="15" width="8" height="3" rx="1" fill="#ffeb3b" transform="rotate(60)" filter="url(#confettiShadow)"/>
+    
+    <!-- Green -->
+    <rect x="-35" y="-15" width="8" height="3" rx="1" fill="#4caf50" transform="rotate(-20)" filter="url(#confettiShadow)"/>
+    <rect x="15" y="-35" width="8" height="3" rx="1" fill="#4caf50" transform="rotate(35)" filter="url(#confettiShadow)"/>
+    <rect x="25" y="15" width="8" height="3" rx="1" fill="#4caf50" transform="rotate(120)" filter="url(#confettiShadow)"/>
+    
+    <!-- Purple -->
+    <rect x="5" y="5" width="8" height="3" rx="1" fill="#9c27b0" transform="rotate(160)" filter="url(#confettiShadow)"/>
+    <rect x="-15" y="-25" width="8" height="3" rx="1" fill="#9c27b0" transform="rotate(-80)" filter="url(#confettiShadow)"/>
+    
+    <!-- Orange -->
+    <rect x="35" y="-10" width="8" height="3" rx="1" fill="#ff9800" transform="rotate(10)" filter="url(#confettiShadow)"/>
+    <rect x="-5" y="35" width="8" height="3" rx="1" fill="#ff9800" transform="rotate(100)" filter="url(#confettiShadow)"/>
+
+  </g>
+</svg>

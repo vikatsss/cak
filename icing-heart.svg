@@ -1,0 +1,32 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="icWhiteSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#eeeeee;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="dripShadowWhite">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0" dy="1"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(0, -10) scale(0.9 0.9) translate(5, 5)">
+    <!-- Top EXACT match -->
+    <path d="M50,80 Q10,50 10,30 Q10,10 30,10 Q40,10 50,25 Q60,10 70,10 Q90,10 90,30 Q90,50 50,80 Z" 
+          fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+    
+    <!-- Drip Ring -->
+    <path d="M10,30 Q10,50 20,60 Q25,70 30,55 Q35,50 40,65 Q45,75 50,60
+             Q55,75 60,65 Q65,55 70,70 Q75,80 80,60 Q85,50 90,65
+             Q90,50 50,80 Q90,55 90,30 
+             Q90,10 70,10 Q60,10 50,25 Q40,10 30,10 Q10,10 10,30" 
+          fill="none" stroke="#bdbdbd" stroke-width="0"/> 
+          
+    <path d="M10,30 Q10,50 50,80 Q90,50 90,30 
+             L90,35 Q90,55 80,55 Q75,55 70,45 Q65,55 60,55 Q55,55 50,45
+             Q45,55 40,55 Q35,55 30,45 Q25,55 20,55 Q15,55 10,35 Z"
+          fill="url(#icWhiteSide)" stroke="#bdbdbd" stroke-width="0.5" filter="url(#dripShadowWhite)" />
+  </g>
+</svg>

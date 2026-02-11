@@ -1,0 +1,671 @@
+body {
+  margin: 0;
+  font-family: 'Fredoka', 'Varela Round', sans-serif;
+  background-color: #e3f2fd;
+  /* Light blue/silver wall */
+  background-image: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 100%);
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+  color: #37474f;
+  /* Dark grey text */
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  max-width: 600px;
+  /* Mobile focused max-width */
+  margin: 0 auto;
+  border: 4px solid #cfd8dc;
+  /* Silver border */
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Header --- */
+#header {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #cfd8dc;
+  /* Silver header */
+  border-bottom: 3px solid #b0bec5;
+  gap: 10px;
+  z-index: 10;
+}
+
+.panel {
+  background: #eceff1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #b0bec5;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8), 0 2px 3px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  color: #455a64;
+}
+
+/* Target Panel - Side by Side Layout */
+.target-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  /* Horizontal layout */
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 140px;
+}
+
+.target-visuals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.target-visuals h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.0rem;
+  color: #c2185b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#target-description {
+  background: #fff9c4;
+  border-radius: 4px;
+  padding: 6px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-size: 0.8rem !important;
+  color: #5d4037 !important;
+  border: 1px solid #fbc02d;
+  width: auto;
+  max-width: 160px;
+  text-align: left;
+  line-height: 1.3;
+  display: block;
+  /* Ensure visible */
+}
+
+.topping-cherry {
+  width: 50px;
+  height: 50px;
+  bottom: 50px;
+  z-index: 23;
+}
+
+.topping-parzenica {
+  width: 70px;
+  height: 70px;
+  bottom: 25px;
+  z-index: 23;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.topping-parzenica {
+  width: 70px;
+  height: 70px;
+  bottom: 25px;
+  z-index: 23;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Target Order Display (Larger) */
+.cake-display {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  background: #fafafa;
+  border-radius: 50%;
+  border: 2px dashed #b0bec5;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: #37474f;
+  min-width: 100px;
+}
+
+#btn-restart {
+  background: #ffccbc;
+  /* Peach */
+  border: 1px solid #ffab91;
+  color: #bf360c;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+#btn-restart:hover {
+  background: #ffab91;
+}
+
+/* --- Factory Floor (Kitchen) --- */
+#factory-floor {
+  flex: 1;
+  background-color: #e1bee7;
+  /* Soft purple wall */
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  overflow: hidden;
+  perspective: 800px;
+}
+
+/* Machine Position */
+.machine {
+  position: absolute;
+  top: 0px;
+  /* Visible at top of factory floor container */
+  width: 70px;
+  height: 110px;
+  transform: translateX(-50%);
+  z-index: 30;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+}
+
+.machine-head {
+  display: none;
+}
+
+#conveyor-belt {
+  width: 100%;
+  height: 40px;
+  background: #424242;
+  /* Dark rubber belt */
+  position: relative;
+  bottom: 0px;
+  /* Anchor to floor bottom to max space from machines */
+  border-top: 4px solid #616161;
+  border-bottom: 4px solid #212121;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+}
+
+#conveyor-belt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(90deg,
+      #424242 0,
+      #424242 30px,
+      #212121 30px,
+      #212121 35px);
+  /* Belt segments */
+  animation: scrollBelt 1s linear infinite;
+  opacity: 1;
+}
+
+@keyframes scrollBelt {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 35px 0;
+  }
+}
+
+/* --- The Cake --- */
+/* Player Cake (Standard size) */
+.cake-item {
+  position: absolute;
+  bottom: 25px;
+  /* Sits on belt (belt is 40px high) */
+  left: 10%;
+  width: 85px;
+  /* Smaller, realistic size */
+  height: 85px;
+  transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: translateX(-50%);
+  z-index: 20;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+}
+
+.cake-item img,
+.cake-display img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Specific Layer Adjustments - tuned for new 3D assets */
+.layer-base {
+  z-index: 1;
+  /* Base sits on the belt */
+}
+
+.layer-icing {
+  z-index: 2;
+  transform: translateY(-8px);
+  /* Just lift, no scale needed matching geometry */
+  /* Lifted slightly to sit ON TOP of 3D base */
+}
+
+.layer-topping {
+  z-index: 3;
+  transform: translateY(-20px) scale(0.7);
+  /* Lifted more for 3D effect */
+}
+
+.layer-topping.topping-sprinkles {
+  transform: translateY(-12px) scale(1.0);
+  /* Full size, slight lift */
+  /* Sprinkles are flat on icing */
+}
+
+.layer-topping.topping-cherry {
+  transform: translateY(-30px) scale(0.7);
+  /* Cherry sits high */
+}
+
+/* --- Controls --- */
+#controls-area {
+  flex: 0 0 auto;
+  height: 40%;
+  background: #cfd8dc;
+  /* Silver console base */
+  border-top: 4px solid #90a4ae;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  /* Tighter gap */
+  padding: 8px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.control-group {
+  background: #eceff1;
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b0bec5;
+  box-shadow: 0 2px 0 #90a4ae;
+  transition: all 0.3s;
+  opacity: 0.6;
+  /* Dim inactive stations */
+}
+
+.control-group.active-station {
+  opacity: 1;
+  border: 2px solid #ec407a;
+  box-shadow: 0 0 15px rgba(236, 64, 122, 0.4);
+  transform: scale(1.02);
+}
+
+.control-group h4 {
+  margin: 0 0 5px 0;
+  font-size: 0.8rem;
+  color: #546e7a;
+  text-transform: uppercase;
+  background: #cfd8dc;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: 'Fredoka', sans-serif;
+  width: 95%;
+  margin: 2px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2), 0 2px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.05s;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Candy/Plastic Button Colors */
+#ctrl-shape button {
+  background: linear-gradient(to bottom, #ffca28, #ff8f00);
+  border-bottom: 2px solid #e65100;
+  box-shadow: 0 3px 0 #e65100;
+}
+
+#ctrl-batter button {
+  background: linear-gradient(to bottom, #8d6e63, #5d4037);
+  border-bottom: 2px solid #3e2723;
+  box-shadow: 0 3px 0 #3e2723;
+}
+
+#ctrl-icing button {
+  background: linear-gradient(to bottom, #ec407a, #c2185b);
+  border-bottom: 2px solid #880e4f;
+  box-shadow: 0 3px 0 #880e4f;
+}
+
+#ctrl-topping button {
+  background: linear-gradient(to bottom, #66bb6a, #2e7d32);
+  border-bottom: 2px solid #1b5e20;
+  box-shadow: 0 3px 0 #1b5e20;
+}
+
+/* Specific override for flavors */
+#ctrl-batter button:nth-child(2) {
+  background: linear-gradient(to bottom, #fff59d, #fbc02d);
+  color: #5d4037;
+  border-bottom: 2px solid #f57f17;
+  text-shadow: none;
+  box-shadow: 0 3px 0 #f57f17;
+}
+
+#ctrl-batter button:nth-child(4) {
+  background: linear-gradient(to bottom, #f48fb1, #ad1457);
+  border-bottom: 2px solid #880e4f;
+  box-shadow: 0 3px 0 #880e4f;
+}
+
+#ctrl-icing button:nth-child(2) {
+  background: linear-gradient(to bottom, #8d6e63, #5d4037);
+  border-bottom: 2px solid #3e2723;
+  box-shadow: 0 3px 0 #3e2723;
+}
+
+#ctrl-icing button:nth-child(3) {
+  background: linear-gradient(to bottom, #fff59d, #fbc02d);
+  color: #5d4037;
+  border-bottom: 2px solid #f57f17;
+  text-shadow: none;
+  box-shadow: 0 3px 0 #f57f17;
+}
+
+#ctrl-icing button:nth-child(4) {
+  background: linear-gradient(to bottom, #ba68c8, #7b1fa2);
+  border-bottom: 2px solid #4a148c;
+  box-shadow: 0 3px 0 #4a148c;
+}
+
+#ctrl-topping button:nth-child(2) {
+  background: linear-gradient(to bottom, #ef5350, #c62828);
+  border-bottom: 2px solid #b71c1c;
+  box-shadow: 0 3px 0 #b71c1c;
+}
+
+/* Cherry */
+#ctrl-topping button:nth-child(3) {
+  background: linear-gradient(to bottom, #a1887f, #5d4037);
+  border-bottom: 2px solid #3e2723;
+  box-shadow: 0 3px 0 #3e2723;
+}
+
+/* Parzenica - Chocolate */
+
+
+/* --- Notifications --- */
+.notification {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: white;
+  border: 4px solid #cfd8dc;
+  color: #455a64;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  z-index: 4000;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.3s;
+}
+
+.notification.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+
+.notification.error {
+  border-color: #d32f2f;
+  color: #c62828;
+  background: #ffebee;
+}
+
+/* --- Modals --- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(55, 71, 79, 0.6);
+  /* Darker dim */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  border: 4px solid #b0bec5;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  width: 85%;
+  max-width: 350px;
+  color: #37474f;
+}
+
+.modal-content h2 {
+  color: #d81b60;
+  /* Keep pink accent for fun */
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.coupon {
+  background: #e8f5e9;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border: 3px dashed #43a047;
+  position: relative;
+  overflow: hidden;
+}
+
+.coupon::before,
+.coupon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: #f5f5f5;
+  /* Matches modal bg */
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon::before {
+  left: -10px;
+}
+
+.coupon::after {
+  right: -10px;
+}
+
+.code {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2e7d32;
+  margin-top: 5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.code {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+#btn-start-game,
+.modal button {
+  background: linear-gradient(to bottom, #ec407a, #c2185b);
+  border: none;
+  color: white;
+  font-size: 1.0rem;
+  padding: 10px 25px;
+  margin-top: 10px;
+  box-shadow: 0 4px 0 #880e4f;
+  border-radius: 8px;
+  transition: all 0.1s;
+  cursor: pointer;
+}
+
+#btn-start-game:active,
+.modal button:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #880e4f;
+}
+
+/* Quiz Styling */
+#quiz-question-container button {
+  background: white;
+  border: 2px solid #b0bec5;
+  color: #455a64;
+  padding: 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: transform 0.1s, background 0.2s;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 500;
+  box-shadow: 0 2px 0 #90a4ae;
+}
+
+#quiz-question-container button:active {
+  background: #cfd8dc;
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #game-container {
+    border-radius: 0;
+    max-width: 100%;
+    border: none;
+  }
+
+  /* Scale down machines slightly on mobile */
+  .machine {
+    transform: translateX(-50%) scale(0.85);
+    top: -5px;
+    /* Slight adjust up */
+  }
+
+  #header {
+    flex-direction: row;
+    padding: 5px;
+  }
+
+  .panel {
+    padding: 5px 10px;
+  }
+
+  .target-panel h3 {
+    display: none;
+  }
+
+  #target-description {
+    display: block;
+    font-size: 0.7rem !important;
+    padding: 4px;
+    max-width: 110px;
+    /* Show description on mobile now */
+  }
+
+  /* Make target cake very visible on mobile header */
+  .cake-display {
+    width: 100px;
+    height: 100px;
+    margin: 5px 0;
+  }
+
+  #conveyor-belt {
+    bottom: 0px;
+    height: 50px;
+  }
+
+  .cake-item {
+    bottom: 40px;
+    /* Sit on top of mobile belt (50px high) */
+    width: 85px;
+    height: 85px;
+  }
+
+  #controls-area {
+    height: auto;
+    max-height: 45dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+  }
+
+  button {
+    padding: 10px 5px;
+    font-size: 0.8rem;
+  }
+}

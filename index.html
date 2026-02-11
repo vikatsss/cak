@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Candy Cafe: Mistrz Dekoracji</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="vika.js" defer></script>
+</head>
+
+<body>
+
+  <div id="game-container">
+
+    <!-- Header: Target & Score -->
+    <div id="header">
+      <div class="panel target-panel">
+        <div class="target-visuals">
+          <h3>Zamówienie</h3>
+          <div id="target-cake" class="cake-display"></div>
+        </div>
+        <div id="target-description"></div>
+      </div>
+
+      <div class="panel stats-panel">
+        <div id="level-display" style="color: #6a1b9a; font-weight: bold;">Poziom: <span id="level">1</span></div>
+        <div>Czas: <span id="timer">60</span>s</div>
+        <div>Wynik: <span id="score">0</span></div>
+        <button id="btn-restart" onclick="startGame()">Nowa Gra</button>
+      </div>
+    </div>
+
+    <!-- Factory Floor (Conveyor Belt) -->
+    <div id="factory-floor">
+      <!-- Machines -->
+      <img src="machine-shape.svg" class="machine" style="left: 10%;">
+      <img src="machine-batter.svg" class="machine" style="left: 35%;">
+      <img src="machine-icing.svg" class="machine" style="left: 60%;">
+      <img src="machine-topping.svg" class="machine" style="left: 85%;">
+
+      <div id="conveyor-belt">
+        <!-- The moving cake will be placed here -->
+        <div id="player-cake" class="cake-item"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls-area">
+
+      <!-- Station 1: Shapes -->
+      <div class="control-group" id="ctrl-shape">
+        <h4>1. Kształt</h4>
+        <button onclick="setShape('square')">🟦 Kwadrat</button>
+        <button onclick="setShape('circle')">🔴 Koło</button>
+        <button onclick="setShape('heart')">❤️ Serce</button>
+      </div>
+
+      <!-- Station 2: Batter -->
+      <div class="control-group" id="ctrl-batter">
+        <h4>2. Ciasto (Smak)</h4>
+        <button onclick="setBatter('vanilla')" style="background:#f3e5ab">Wanilia</button>
+        <button onclick="setBatter('chocolate')" style="background:#d2691e; color:white;">Czekolada</button>
+        <button onclick="setBatter('strawberry')" style="background:#ffb6c1">Truskawka</button>
+      </div>
+
+      <!-- Station 3: Icing -->
+      <div class="control-group" id="ctrl-icing">
+        <h4>3. Polewa</h4>
+        <button onclick="setIcing('chocolate')">🍫 Czekoladowa</button>
+        <button onclick="setIcing('vanilla')">🍦 Waniliowa</button>
+        <button onclick="setIcing('berry')">🫐 Jagodowa</button>
+      </div>
+
+      <!-- Station 4: Toppings -->
+      <div class="control-group" id="ctrl-topping">
+        <h4>4. Dodatki</h4>
+        <button onclick="setTopping('sprinkles')">🌈 Posypka</button>
+        <button onclick="setTopping('cherry')">🍒 Wiśnia</button>
+        <button onclick="setTopping('parzenica')">❤️ Parzenica</button>
+      </div>
+
+      <!-- Manual Action Removed for Automation -->
+      <!-- <div class="control-group action-group">
+      <h4>Akcja</h4>
+      <button onclick="advanceCake()" class="btn-advance">➡ Przesuń</button>
+    </div> -->
+
+    </div>
+
+    <!-- Custom Notification Area -->
+    <div id="notification-area" class="notification hidden">
+      <span id="notification-message"></span>
+    </div>
+
+    <!-- Reward Modal -->
+    <div id="reward-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🎉 Gratulacje! 🎉</h2>
+        <p>Zdobyłeś 20 punktów! Jesteś Mistrzem!</p>
+
+        <!-- Step 1: Phone Input -->
+        <div id="reward-form">
+          <p style="font-size: 0.9rem; margin-bottom: 15px;">Podaj numer telefonu, aby otrzymać kupon na -10%:</p>
+          <input type="tel" id="user-phone" placeholder="Twój numer telefonu"
+            style="width: 80%; padding: 10px; font-size: 1.1rem; border-radius: 8px; border: 2px solid #ccc; text-align: center; margin-bottom: 10px;">
+          <button onclick="claimCoupon()"
+            style="background: #43a047; box-shadow: 0 4px 0 #2e7d32; display: block; margin: 0 auto;">Pobierz
+            Kupon</button>
+        </div>
+
+        <!-- Step 2: Coupon Display (Hidden initially) -->
+        <div id="reward-display" class="hidden">
+          <div class="coupon">
+            <p>Twój jednorazowy kod:</p>
+            <div class="code" id="final-code">------</div>
+            <p style="font-size:0.75rem; margin-top:5px; color:#c62828; font-weight: bold;">
+              Ważny 48h (do: <span id="expiry-date">...</span>)
+            </p>
+            <p style="font-size:0.7rem; margin-top:5px; color:#555;">Pokaż ten ekran przy kasie</p>
+          </div>
+          <button onclick="location.reload()">Zagraj jeszcze raz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Modal (Level 1) -->
+    <div id="quiz-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🧐 Zagadka Rabczańska 🧐</h2>
+        <p>Zanim wejdziesz do kuchni, musisz udowodnić swoją wiedzę o Rabce!</p>
+        <div id="quiz-question-container">
+          <p id="quiz-question" style="font-size: 1.2rem; margin: 20px 0;">Gdzie mieszka Święty Mikołaj w Rabce?</p>
+          <div class="quiz-options" style="display: flex; flex-direction: column; gap: 10px;">
+            <button onclick="checkAnswer(0)">W Parku Zdrojowym</button>
+            <button onclick="checkAnswer(1)">W Muzeum Orderu Uśmiechu (Rabkoland)</button>
+            <button onclick="checkAnswer(2)">Na Luboniu Wielkim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rules Modal (Start Screen) -->
+    <div id="rules-modal" class="modal">
+      <div class="modal-content">
+        <h2>🍰 Candy Cafe: Mistrz Dekoracji 🍰</h2>
+        <p>Witaj w konkursie na najlepszego cukiernika Rabki-Zdroju!</p>
+        <div class="rules-text" style="text-align: left; margin: 20px auto; max-width: 350px; font-size: 0.9rem;">
+          <p><strong>Zasady Konkursu (Gra Zręcznościowa):</strong></p>
+          <ul style="line-height: 1.5;">
+            <li>1️⃣ <b>Wiedza:</b> Odpowiedz na pytanie o Rabce, aby odblokować kuchnię.</li>
+            <li>2️⃣ <b>Precyzja:</b> Odtwórz wzór tortu (Kształt, Ciasto, Polewa, Dodatki).</li>
+            <li>3️⃣ <b>Nagroda:</b> Zdobądź <b>20 punktów</b>, aby otrzymać kupon -10% na zamówienie! 🎁</li>
+          </ul>
+          <p style="font-size: 0.8rem; color: #555; margin-top: 10px;">*Gra jest konkursem wiedzy i umiejętności.
+            Wynik
+            zależy wyłącznie od gracza.</p>
+        </div>
+        <button id="btn-start-game" onclick="closeRulesAndStart()">Rozpocznij Wyzwanie!</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>

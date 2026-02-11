@@ -1,0 +1,18 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Vanilla 3D Gradients -->
+    <linearGradient id="vanillaSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FBC02D;stop-opacity:1" /> <!-- Darker Gold Left -->
+      <stop offset="50%" style="stop-color:#FFF59D;stop-opacity:1" /> <!-- Light Center -->
+      <stop offset="100%" style="stop-color:#F57F17;stop-opacity:1" /> <!-- Shadow Right -->
+    </linearGradient>
+    <radialGradient id="vanillaTop" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#FFF9C4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFF176;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- 3D Form -->
+  <path d="M10,40 L10,75 Q50,95 90,75 L90,40 Q50,60 10,40" fill="url(#vanillaSide)" stroke="#F57F17" stroke-width="1"/>
+  <ellipse cx="50" cy="40" rx="40" ry="20" fill="url(#vanillaTop)" stroke="#F57F17" stroke-width="1"/>
+</svg>

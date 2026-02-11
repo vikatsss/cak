@@ -1,0 +1,16 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="chocoSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#5D4037;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8D6E63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3E2723;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="chocoTop" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#A1887F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6D4C41;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <path d="M10,40 L10,75 Q50,95 90,75 L90,40 Q50,60 10,40" fill="url(#chocoSide)" stroke="#3E2723" stroke-width="1"/>
+  <ellipse cx="50" cy="40" rx="40" ry="20" fill="url(#chocoTop)" stroke="#3E2723" stroke-width="1"/>
+</svg>

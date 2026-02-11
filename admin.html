@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Kawiarni - Weryfikacja</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            font-size: 1.2rem;
+            padding: 12px;
+            width: 100%;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 12px;
+            width: 100%;
+            cursor: pointer;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            min-height: 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Sprawdź Kupon</h2>
+        <input type="password" id="adminPassword" placeholder="Hasło Administratora">
+        <input type="text" id="couponInput" placeholder="Wpisz kod (np. CANDY-XB123)">
+        <button onclick="checkCoupon()">Zrealizuj Rabat</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function checkCoupon() {
+            const codeInput = document.getElementById('couponInput');
+            const passwordInput = document.getElementById('adminPassword');
+            const resultDiv = document.getElementById('result');
+
+            const code = codeInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!password) {
+                resultDiv.innerText = "Podaj hasło!";
+                resultDiv.style.color = "orange";
+                return;
+            }
+
+            if (!code) {
+                resultDiv.innerText = "Wpisz kod!";
+                resultDiv.style.color = "orange";
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/redeem', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Admin-Password': password
+                    },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    resultDiv.innerHTML = `<span style="color:green;">✅ ${data.message}</span>`;
+                } else {
+                    resultDiv.innerHTML = `<span style="color:red;">❌ ${data.message || data.error}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerText = "Błąd połączenia z serwerem.";
+                resultDiv.style.color = "red";
+            }
+        }
+    </script>
+</body>
+
+</html>

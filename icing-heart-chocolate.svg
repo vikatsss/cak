@@ -1,0 +1,28 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="icChocoSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4e342e;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#795548;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3e2723;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="icChocoTop" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#8d6e63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5d4037;stop-opacity:1" />
+    </radialGradient>
+    <filter id="dripShadowChoco">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0" dy="1"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(0, -10) scale(0.9 0.9) translate(5, 5)">
+    <path d="M50,80 Q10,50 10,30 Q10,10 30,10 Q40,10 50,25 Q60,10 70,10 Q90,10 90,30 Q90,50 50,80 Z" 
+          fill="url(#icChocoTop)" stroke="#3e2723" stroke-width="1"/>
+    
+    <path d="M10,30 Q10,50 50,80 Q90,50 90,30 
+             L90,35 Q90,55 80,55 Q75,55 70,45 Q65,55 60,55 Q55,55 50,45
+             Q45,55 40,55 Q35,55 30,45 Q25,55 20,55 Q15,55 10,35 Z"
+          fill="url(#icChocoSide)" stroke="#3e2723" stroke-width="0.5" filter="url(#dripShadowChoco)" />
+  </g>
+</svg>

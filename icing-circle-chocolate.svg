@@ -1,0 +1,27 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="icChocoSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4e342e;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#795548;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3e2723;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="icChocoTop" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#8d6e63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5d4037;stop-opacity:1" />
+    </radialGradient>
+    <filter id="dripShadowChoco">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0" dy="1"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="50" cy="40" rx="40" ry="20" fill="url(#icChocoTop)" stroke="#3e2723" stroke-width="1"/>
+  
+  <path d="M10,40 Q10,70 50,70 Q90,70 90,40
+           L90,45 Q90,55 80,55 Q70,55 70,48
+           Q65,58 55,58 Q45,58 45,48
+           Q40,55 30,55 Q20,55 20,48
+           Q15,55 10,55 Z" 
+        fill="url(#icChocoSide)" stroke="#3e2723" stroke-width="0.5" filter="url(#dripShadowChoco)"/>
+</svg>

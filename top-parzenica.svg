@@ -1,0 +1,44 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="folk3D">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0.5" dy="1"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Group centered and scaled -->
+  <g transform="translate(50, 45) scale(0.9)">
+    
+    <!-- Central Rosette (Gwiazda) -->
+    <!-- Hexagon/Star shape -->
+    <path d="M0,-8 L7,-4 L7,4 L0,8 L-7,4 L-7,-4 Z" fill="#d32f2f" stroke="#b71c1c" stroke-width="1" filter="url(#folk3D)"/>
+    <circle cx="0" cy="0" r="2" fill="#ffeb3b"/>
+    
+    <!-- Main Heart Spirals (The "Heart" shape of Parzenica) -->
+    <!-- Left loop -->
+    <path d="M-8,-4 C-20,-10 -25,-20 -15,-30 C-10,-35 -5,-30 0,-15" 
+          fill="none" stroke="#1a237e" stroke-width="4" stroke-linecap="round" filter="url(#folk3D)"/>
+    <!-- Right loop -->
+    <path d="M8,-4 C20,-10 25,-20 15,-30 C10,-35 5,-30 0,-15" 
+          fill="none" stroke="#1a237e" stroke-width="4" stroke-linecap="round" filter="url(#folk3D)"/>
+
+    <!-- Lower Side Loops (The "Wings") -->
+    <path d="M-5,5 Q-20,15 -15,25 Q-10,30 -5,20" 
+          fill="none" stroke="#1a237e" stroke-width="4" stroke-linecap="round" filter="url(#folk3D)"/>
+    <path d="M5,5 Q20,15 15,25 Q10,30 5,20" 
+          fill="none" stroke="#1a237e" stroke-width="4" stroke-linecap="round" filter="url(#folk3D)"/>
+
+    <!-- Bottom Diamond Tail -->
+    <path d="M0,25 L-5,40 L0,50 L5,40 Z" fill="#d32f2f" stroke="#b71c1c" stroke-width="1" filter="url(#folk3D)"/>
+    
+    <!-- Decorative Accents (Gold Dots) -->
+    <circle cx="-15" cy="-30" r="2" fill="#ffca28"/>
+    <circle cx="15" cy="-30" r="2" fill="#ffca28"/>
+    <circle cx="-15" cy="25" r="2" fill="#ffca28"/>
+    <circle cx="15" cy="25" r="2" fill="#ffca28"/>
+    <circle cx="0" cy="55" r="2" fill="#ffca28"/>
+
+  </g>
+</svg>

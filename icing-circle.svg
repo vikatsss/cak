@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="icWhiteSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#eeeeee;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="dripShadowWhite">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0" dy="1"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Top matches base ellipse perfectly -->
+  <ellipse cx="50" cy="40" rx="40" ry="20" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  
+  <!-- Subtle Drip Rim -->
+  <path d="M10,40 Q10,70 50,70 Q90,70 90,40
+           L90,45 Q90,55 80,55 Q70,55 70,48
+           Q65,58 55,58 Q45,58 45,48
+           Q40,55 30,55 Q20,55 20,48
+           Q15,55 10,55 Z" 
+        fill="url(#icWhiteSide)" stroke="#bdbdbd" stroke-width="0.5" filter="url(#dripShadowWhite)"/>
+</svg>
